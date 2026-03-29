@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>草木研 素材プラットフォーム構築 プロジェクト企画書</title>
+  <style>
+    :root {
+      --green-dark: #2d5016;
+      --green-mid: #4a7c29;
+      --green-light: #e8f0e0;
+      --cream: #f8f6f1;
+      --warm-gray: #666;
+      --text: #2c2c2c;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Helvetica Neue', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    /* --- Navigation --- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(45, 80, 22, 0.97);
+      color: white;
+      padding: 12px 32px;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    nav .brand {
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    nav a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      transition: color 0.2s;
+      flex-shrink: 0;
+    }
+    nav a:hover { color: white; }
+
+    /* --- Main content --- */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 24px 60px;
+    }
+
+    /* --- Typography --- */
+    h1 {
+      font-size: 2rem;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+      padding-bottom: 16px;
+      border-bottom: 3px solid var(--green-dark);
+      letter-spacing: 0.03em;
+    }
+    h2 {
+      font-size: 1.4rem;
+      color: var(--green-dark);
+      margin-top: 56px;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--green-light);
+    }
+    h3 {
+      font-size: 1.15rem;
+      color: var(--green-mid);
+      margin-top: 36px;
+      margin-bottom: 12px;
+    }
+    h4 {
+      font-size: 1rem;
+      color: var(--green-mid);
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
+    p { margin-bottom: 12px; }
+    strong { color: var(--green-dark); }
+    hr {
+      border: none;
+      border-top: 1px solid #ddd;
+      margin: 48px 0;
+    }
+
+    /* --- Lists --- */
+    ul, ol {
+      margin: 8px 0 16px 24px;
+    }
+    li { margin-bottom: 4px; }
+
+    /* --- Blockquote --- */
+    blockquote {
+      border-left: 4px solid var(--green-mid);
+      background: var(--green-light);
+      padding: 16px 20px;
+      margin: 16px 0;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: #444;
+    }
+    blockquote p { margin-bottom: 4px; }
+
+    /* --- Tables --- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 14px;
+    }
+    thead th {
+      background: var(--green-dark);
+      color: white;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 600;
+    }
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e0ddd6;
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: rgba(232, 240, 224, 0.3); }
+    tbody tr:hover { background: rgba(232, 240, 224, 0.6); }
+
+    /* --- Code blocks --- */
+    pre {
+      background: #f5f2ec;
+      border: 1px solid #e0ddd6;
+      border-radius: 8px;
+      padding: 20px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 16px 0 24px;
+      font-family: 'SF Mono', 'Menlo', monospace;
+    }
+
+    /* --- Mermaid --- */
+    .mermaid {
+      display: flex;
+      justify-content: center;
+      margin: 24px 0 32px;
+      background: white;
+      border-radius: 12px;
+      padding: 32px 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      overflow-x: auto;
+    }
+    .mermaid svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* --- Callout boxes --- */
+    .callout {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      margin: 20px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .callout.green {
+      border-left: 5px solid var(--green-mid);
+    }
+    .callout.amber {
+      border-left: 5px solid #f9a825;
+    }
+    .callout.blue {
+      border-left: 5px solid #1976d2;
+    }
+
+    /* --- Phase timeline --- */
+    .phase {
+      background: white;
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 16px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: relative;
+      border-left: 5px solid var(--green-mid);
+    }
+    .phase h3 {
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+    .phase-section {
+      margin-bottom: 12px;
+    }
+    .phase-section strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    /* --- Footer --- */
+    .footer {
+      text-align: center;
+      margin-top: 64px;
+      padding: 24px;
+      color: var(--warm-gray);
+      font-size: 13px;
+      border-top: 1px solid #ddd;
+    }
+
+    /* --- Key point highlight --- */
+    .key-point {
+      background: var(--green-light);
+      border-left: 4px solid var(--green-dark);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 20px 0;
+      font-size: 15px;
+    }
+
+    /* --- Print --- */
+    @media print {
+      nav { display: none; }
+      .container { padding-top: 20px; }
+      .mermaid { break-inside: avoid; }
+      .phase { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">日本草木研究所</span>
+  <a href="#sec1">1. 概要</a>
+  <a href="#sec2">2. 現状分析</a>
+  <a href="#sec3">3. ソリューション</a>
+  <a href="#sec4">4. 期待効果</a>
+  <a href="#sec5">5. 実施アプローチ</a>
+  <a href="#sec6">6. 位置づけ</a>
+</nav>
+
+<div class="container">
+
+  <h1>日本草木研究所<br>素材プラットフォーム構築プロジェクト企画書</h1>
+
+  <!-- ====== Section 1 ====== -->
+  <h2 id="sec1">1. プロジェクト概要</h2>
+
+  <p><strong>プロジェクト名:</strong> 草木研素材プラットフォーム構築 &amp; おさんぽ産直便リニューアル</p>
+
+  <div class="callout green">
+    <h4>ビジョン</h4>
+    <p>日本草木研究所の提供価値の源泉である「森で発掘した素材」と「サプライチェーン」を、属人的な運用からデータドリブンなプラットフォームへ進化させる。素材情報の集積・探索・受発注を一つのツールに統合し、BtoC（産直便）・BtoB（原料導入・コンサル）の両面で事業成長を加速させる。</p>
+  </div>
+
+  <h4>目指す姿</h4>
+  <ul>
+    <li><strong>スタッフ:</strong> 手作業・ラリーから解放され、本来の価値創造（素材発掘・商品開発）に集中できる</li>
+    <li><strong>既存顧客:</strong> いつでも・迷わず・ストレスなく購入でき、新しい素材との出会いがある</li>
+    <li><strong>新規顧客:</strong> 草木研の世界観と素材の魅力に触れ、自然に購買につながる</li>
+    <li><strong>法人顧客:</strong> 商談・試食会の場で素材の特徴を即座に共有でき、導入判断がスムーズになる</li>
+  </ul>
+
+  <hr>
+
+  <!-- ====== Section 2 ====== -->
+  <h2 id="sec2">2. 現状分析</h2>
+
+  <h3>2.1 おさんぽ産直便の運用フロー（As-Is）</h3>
+  <pre>[顧客] Instagram DM で注文
+    ↓ （フォーマット不備が頻発 → DMラリー発生）
+[いくらさん（Relation Director）] Excel に手入力で注文管理
+    ↓
+[いくらさん] 山主さんへ在庫確認・発注（手入力）
+    ↓ （野生産のため天候・積雪で採取不可のケースあり）
+[山主さん] 採取・出荷
+    ↓
+[顧客] 受取（配送タイミングの期待値ミスマッチ）
+    ↓
+[いくらさん] Square で請求書発行</pre>
+
+  <h3>2.2 課題の整理</h3>
+  <table>
+    <thead><tr><th>カテゴリ</th><th>課題</th><th>影響</th></tr></thead>
+    <tbody>
+      <tr><td><strong>受注</strong></td><td>インスタDM経由の手入力管理</td><td>スタッフの工数圧迫、ミスリスク</td></tr>
+      <tr><td><strong>受注</strong></td><td>注文フォーマットが守られない</td><td>毎回のDMラリーで双方に負担</td></tr>
+      <tr><td><strong>在庫</strong></td><td>山主さんへの都度確認が必要</td><td>リードタイム増大、機会損失</td></tr>
+      <tr><td><strong>在庫</strong></td><td>野生産のため供給が天候に依存</td><td>欠品リスクの事前把握が困難</td></tr>
+      <tr><td><strong>配送</strong></td><td>配送スピードへの期待値ミスマッチ</td><td>新規顧客からのクレーム・離脱</td></tr>
+      <tr><td><strong>集客</strong></td><td>告知がインスタ投稿・DMのみ</td><td>見逃しによる取りこぼし</td></tr>
+      <tr><td><strong>集客</strong></td><td>新規営業活動なし（紹介・流入頼み）</td><td>成長の天井</td></tr>
+      <tr><td><strong>情報</strong></td><td>素材知識がいくらさん・古屋さんに属人化</td><td>スケールの阻害要因</td></tr>
+      <tr><td><strong>営業</strong></td><td>法人向け素材紹介ツールがない</td><td>商談時の情報共有が非効率</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.3 根本原因</h3>
+  <div class="key-point">
+    <strong>素材情報が体系化されていない</strong>ことが、受注・在庫・営業・顧客体験のすべてのボトルネックにつながっている。いくらさん・古屋さんの頭の中にある知識が外在化されていないため、あらゆるプロセスが「人を介さないと回らない」構造になっている。
+  </div>
+
+  <hr>
+
+  <!-- ====== Section 3 ====== -->
+  <h2 id="sec3">3. ソリューション構想</h2>
+
+  <h3>3.1 プラットフォーム全体像（青写真）</h3>
+  <blockquote>
+    <p>コアDBに素材情報が集積し、すべてのフロントツール・事業活動がそこを参照する。</p>
+    <p>「素材」を中心に事業全体がドライブされるアーキテクチャ。</p>
+  </blockquote>
+
+  <div class="mermaid">
+graph TB
+    subgraph SOURCE ["🌲 データの源泉"]
+        direction LR
+        S1["🏔️ 山主さん\n採取・供給"]
+        S2["🔬 いくらさん（Relation Director）\n・古屋さん\n素材知識・フレーバー分析"]
+        S3["📸 フィールドワーク\n写真・動画・ストーリー"]
+    end
+
+    subgraph CORE ["💎 素材データベース ── プラットフォームの心臓"]
+        direction TB
+        DB[("🌿 草木研\n素材DB")]
+        D1["フレーバー\nプロファイル"]
+        D2["産地・山主\n情報"]
+        D3["ストーリー\n発掘の経緯"]
+        D4["使用事例\nメニュー・レシピ"]
+        D5["在庫キャパシティ\n季節・天候条件"]
+        D6["メディア\n写真・動画"]
+        DB --- D1
+        DB --- D2
+        DB --- D3
+        DB --- D4
+        DB --- D5
+        DB --- D6
+    end
+
+    subgraph SEARCH ["🔍 探索・検索エンジン"]
+        direction LR
+        X1["フレーバー検索"]
+        X2["産地検索"]
+        X3["メニュー逆引き"]
+        X4["🤖 AI 自然言語検索"]
+        X5["💼 課題・ソリューション検索\n業種×課題→素材・事例を逆引き"]
+    end
+
+    subgraph FRONT_BTC ["🛒 BtoC ── おさんぽ産直便"]
+        direction TB
+        BTC1["素材カタログ\n探索・発見"]
+        BTC2["注文フォーム\n品目・グラム選択式"]
+        BTC3["在庫状況\nリアルタイム表示"]
+        BTC4["オンライン決済"]
+        BTC5["配送ステータス"]
+        BTC6["季節の入荷通知\nLINE / メール"]
+    end
+
+    subgraph FRONT_BTB ["🏢 BtoB ── 課題解決型・法人向けツール"]
+        direction TB
+        BTB1["課題ベース\nソリューション提案"]
+        BTB2["素材詳細 & ストーリー\n商談・試食会で即活用"]
+        BTB3["導入事例集\nケーススタディ形式"]
+        BTB4["原料スペック\nロット・OEM提案"]
+        BTB5["共同開発\n相談導線"]
+    end
+
+    subgraph FRONT_OPS ["⚙️ 社内 ── 管理ツール"]
+        direction TB
+        OPS1["受注管理\nダッシュボード"]
+        OPS2["山主さん発注管理"]
+        OPS3["在庫キャパシティ\n更新"]
+        OPS4["顧客データ管理"]
+        OPS5["売上分析"]
+    end
+
+    subgraph USERS ["👥 ユーザー"]
+        direction LR
+        U1["🧑‍🍳 シェフ・飲食店\n既存顧客"]
+        U2["🆕 新規顧客"]
+        U3["🏢 法人顧客\nSnow Peak 等"]
+        U4["👩‍💼 草木研スタッフ"]
+    end
+
+    SOURCE -->|"知識・素材を登録"| CORE
+    CORE -->|"素材情報を提供"| SEARCH
+    SEARCH --> FRONT_BTC
+    SEARCH --> FRONT_BTB
+    CORE -->|"在庫・注文データ"| FRONT_OPS
+    CORE -->|"素材詳細"| FRONT_BTC
+    CORE -->|"素材スペック"| FRONT_BTB
+    FRONT_BTC --> U1
+    FRONT_BTC --> U2
+    FRONT_BTB --> U3
+    FRONT_OPS --> U4
+    U1 -.->|"注文・フィードバック"| CORE
+    U3 -.->|"導入実績・事例"| CORE
+
+    style CORE fill:#2d5016,stroke:#1a3009,color:#fff
+    style DB fill:#4a7c29,stroke:#2d5016,color:#fff
+    style D1 fill:#6b9e3e,stroke:#4a7c29,color:#fff
+    style D2 fill:#6b9e3e,stroke:#4a7c29,color:#fff
+    style D3 fill:#6b9e3e,stroke:#4a7c29,color:#fff
+    style D4 fill:#6b9e3e,stroke:#4a7c29,color:#fff
+    style D5 fill:#6b9e3e,stroke:#4a7c29,color:#fff
+    style D6 fill:#6b9e3e,stroke:#4a7c29,color:#fff
+    style SOURCE fill:#f5f0e8,stroke:#c9b896,color:#333
+    style S1 fill:#fff,stroke:#c9b896,color:#333
+    style S2 fill:#fff,stroke:#c9b896,color:#333
+    style S3 fill:#fff,stroke:#c9b896,color:#333
+    style SEARCH fill:#e8f0e0,stroke:#7ba858,color:#333
+    style X1 fill:#fff,stroke:#7ba858,color:#333
+    style X2 fill:#fff,stroke:#7ba858,color:#333
+    style X3 fill:#fff,stroke:#7ba858,color:#333
+    style X4 fill:#fff,stroke:#7ba858,color:#333
+    style X5 fill:#dcedc8,stroke:#558b2f,color:#333
+    style FRONT_BTC fill:#fff8e1,stroke:#f9a825,color:#333
+    style BTC1 fill:#fff,stroke:#f9a825,color:#333
+    style BTC2 fill:#fff,stroke:#f9a825,color:#333
+    style BTC3 fill:#fff,stroke:#f9a825,color:#333
+    style BTC4 fill:#fff,stroke:#f9a825,color:#333
+    style BTC5 fill:#fff,stroke:#f9a825,color:#333
+    style BTC6 fill:#fff,stroke:#f9a825,color:#333
+    style FRONT_BTB fill:#e3f2fd,stroke:#1976d2,color:#333
+    style BTB1 fill:#fff,stroke:#1976d2,color:#333
+    style BTB2 fill:#fff,stroke:#1976d2,color:#333
+    style BTB3 fill:#fff,stroke:#1976d2,color:#333
+    style BTB4 fill:#fff,stroke:#1976d2,color:#333
+    style BTB5 fill:#fff,stroke:#1976d2,color:#333
+    style FRONT_OPS fill:#fce4ec,stroke:#c62828,color:#333
+    style OPS1 fill:#fff,stroke:#c62828,color:#333
+    style OPS2 fill:#fff,stroke:#c62828,color:#333
+    style OPS3 fill:#fff,stroke:#c62828,color:#333
+    style OPS4 fill:#fff,stroke:#c62828,color:#333
+    style OPS5 fill:#fff,stroke:#c62828,color:#333
+    style USERS fill:#f3e5f5,stroke:#7b1fa2,color:#333
+    style U1 fill:#fff,stroke:#7b1fa2,color:#333
+    style U2 fill:#fff,stroke:#7b1fa2,color:#333
+    style U3 fill:#fff,stroke:#7b1fa2,color:#333
+    style U4 fill:#fff,stroke:#7b1fa2,color:#333
+  </div>
+
+  <h4>図の読み方</h4>
+  <p><strong>上から下へ、価値が流れる構造:</strong></p>
+  <ol>
+    <li><strong>データの源泉（最上部）</strong> ── 山主さんの供給、いくらさん・古屋さんの知識、フィールドワークの記録。これらが素材DBに集積される</li>
+    <li><strong>素材データベース（中央・緑）</strong> ── プラットフォームの心臓。フレーバー・産地・ストーリー・在庫すべてがここに集約</li>
+    <li><strong>探索・検索エンジン</strong> ── DBの上に乗る検索レイヤー。素材軸の検索に加え、BtoB向けの課題×業種ソリューション検索も搭載</li>
+    <li><strong>フロントツール群（3色）</strong> ── 同じDBを参照しながら、用途別に最適化されたインターフェース
+      <ul>
+        <li style="color: #f9a825; font-weight: 600;">BtoC（産直便）: 顧客が素材を探索→注文→決済→受取まで一気通貫</li>
+        <li style="color: #1976d2; font-weight: 600;">BtoB（法人向け）: 課題解決起点の提案。商談・試食会・OEM相談まで</li>
+        <li style="color: #c62828; font-weight: 600;">社内管理: 受発注・在庫・顧客・売上の統合管理</li>
+      </ul>
+    </li>
+    <li><strong>ユーザー（最下部）</strong> ── シェフ、新規顧客、法人顧客、スタッフがそれぞれのツールを通じて素材の価値にアクセス</li>
+  </ol>
+
+  <div class="key-point">
+    <strong>核心:</strong> すべてのツールが<strong>同じ一つのDB</strong>を参照している。素材情報を一度登録すれば、産直便の商品ページにも、法人向けカタログにも、社内管理画面にも反映される。これが「草木研の要」たるゆえん。
+  </div>
+
+  <h3>3.2 コア機能: 素材データベース</h3>
+  <p>プラットフォームの心臓部。すべての機能がここを参照する。</p>
+  <table>
+    <thead><tr><th>管理項目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>基本情報</td><td>素材名、学名、カテゴリ、産地、山主さん情報</td></tr>
+      <tr><td>フレーバープロファイル</td><td>香り・味の特徴、フレーバーホイール、相性の良い組み合わせ</td></tr>
+      <tr><td>季節・採取情報</td><td>旬の時期、採取可能期間、天候条件による影響</td></tr>
+      <tr><td>ストーリー</td><td>発掘の経緯、土地の歴史、素材にまつわるエピソード</td></tr>
+      <tr><td>使用事例</td><td>完成メニュー例、レシピ提案、導入先の活用方法</td></tr>
+      <tr><td>在庫キャパシティ</td><td>年間推定採取量、現在の在庫水準、次回入荷予測</td></tr>
+      <tr><td>メディア</td><td>写真、動画、テイスティングノート</td></tr>
+    </tbody>
+  </table>
+
+  <h4>検索・探索機能</h4>
+
+  <p><strong><em>素材軸の検索（主にBtoC）:</em></strong></p>
+  <ul>
+    <li>フレーバーでの絞り込み（例: 柑橘系 × スパイシー）</li>
+    <li>産地での絞り込み（例: 山梨県 × 標高1000m以上）</li>
+    <li>完成メニューからの逆引き（例:「このジンに使われている素材は？」）</li>
+    <li>AI検索（自然言語での素材探索: 「冬の鍋に合うスパイス」）</li>
+  </ul>
+
+  <p><strong><em>課題・ソリューション軸の検索（主にBtoB）:</em></strong></p>
+  <p>法人顧客は「素材そのもの」ではなく「自社のビジネス課題をどう解決できるか」を起点に探索する。そのため、業種 × 課題から草木研のケイパビリティ（素材・事例・提携メニュー）を逆引きできる検索を提供する。</p>
+
+  <table>
+    <thead><tr><th>業種・立場</th><th>課題例</th><th>草木研が提供できるソリューション</th></tr></thead>
+    <tbody>
+      <tr><td>観光事業者（宿泊施設）</td><td>ご当地素材で宿泊体験を高付加価値化したい</td><td>地域固有の野生素材を活用したウェルカムドリンク・アメニティ開発</td></tr>
+      <tr><td>ブランド企業</td><td>ブランド体験にリジェネラティブなイメージを付加したい</td><td>環境再生型サプライチェーンとの連携ストーリー、共同プロモーション</td></tr>
+      <tr><td>食品メーカー・D2C</td><td>一緒に商品開発したい、OEMが欲しい</td><td>素材選定→レシピ開発→原料供給までの一気通貫サポート</td></tr>
+      <tr><td>飲食チェーン</td><td>他店と差別化できる季節メニューを作りたい</td><td>旬の野生素材を活用した限定メニュー提案、シェフ向け素材レクチャー</td></tr>
+    </tbody>
+  </table>
+  <p>この検索は、いくらさん（Relation Director）が商談・試食会の場で法人顧客と一緒に画面を見ながら「御社の課題だとこういう事例がありますよ」と提案する営業ツールとしても機能する。</p>
+
+  <h3>3.3 BtoC: おさんぽ産直便リニューアル</h3>
+  <table>
+    <thead><tr><th>現状</th><th>改善後</th></tr></thead>
+    <tbody>
+      <tr><td>DM注文 → フォーマット不備 → ラリー</td><td>注文フォームで品目・グラム数を選択式に</td></tr>
+      <tr><td>Excel手入力管理</td><td>注文データ自動集約・管理画面</td></tr>
+      <tr><td>山主さんへ都度在庫確認</td><td>在庫キャパシティ事前登録 → 自動算定</td></tr>
+      <tr><td>配送時期が不明確</td><td>注文時に目安配送日を自動表示</td></tr>
+      <tr><td>季節の告知がDMのみ</td><td>メール/LINE通知 + カレンダー表示</td></tr>
+      <tr><td>Square請求書を個別発行</td><td>オンライン決済統合</td></tr>
+    </tbody>
+  </table>
+
+  <h4>顧客体験の流れ（To-Be）</h4>
+  <ol>
+    <li>季節の素材が入荷 → 登録顧客にプッシュ通知</li>
+    <li>素材ページで詳細（フレーバー・ストーリー・使用事例）を確認</li>
+    <li>欲しい素材をカートに追加（在庫状況がリアルタイム表示）</li>
+    <li>決済・配送日確認まで一気通貫</li>
+    <li>配送ステータスを確認可能</li>
+  </ol>
+
+  <h3>3.4 BtoB: 法人向けツール ── 「課題解決」起点の営業基盤</h3>
+  <div class="callout blue">
+    <p>法人顧客が求めているのは素材カタログではない。<strong>「自社のビジネス課題を、森の素材でどう解決できるか」</strong>という答えである。営利を追求しながらソーシャルグッドも実現したいという法人顧客のニーズに応える設計にする。</p>
+  </div>
+  <ul>
+    <li><strong>課題ベースのソリューション提案:</strong> 業種 × 課題から、草木研の素材・事例・提携メニューを逆引きで提案。商談・試食会の場でいくらさん（Relation Director）が法人顧客と一緒に画面を見ながらディスカッションできる</li>
+    <li><strong>素材詳細 &amp; ストーリー:</strong> 営業資料として使える水準の素材情報（フレーバー、産地、サプライチェーンのリジェネラティブな背景）を即座に共有</li>
+    <li><strong>導入事例集:</strong> 既存法人の活用事例を「どんな課題をどう解決したか」のケーススタディ形式で掲載。類似業種の法人顧客に刺さる提案が可能に</li>
+    <li><strong>原料スペック &amp; ロット提案:</strong> 導入検討が進んだ段階で、具体的な供給条件・ロット単位の情報を提示</li>
+    <li><strong>OEM・共同開発の相談導線:</strong> プラットフォーム上から商品開発・OEMの相談につなげるフローを設計</li>
+  </ul>
+
+  <h3>3.5 社内向け: 管理機能</h3>
+  <ul>
+    <li>受注一覧・ステータス管理</li>
+    <li>山主さんへの発注管理</li>
+    <li>在庫キャパシティの更新</li>
+    <li>顧客データ管理（DM経由の既存顧客の移行含む）</li>
+    <li>売上・注文分析ダッシュボード</li>
+  </ul>
+
+  <hr>
+
+  <!-- ====== Section 4 ====== -->
+  <h2 id="sec4">4. 期待される効果</h2>
+
+  <h3>4.1 定性効果</h3>
+  <table>
+    <thead><tr><th>ステークホルダー</th><th>効果</th></tr></thead>
+    <tbody>
+      <tr><td><strong>スタッフ（いくらさん / Relation Director）</strong></td><td>DM対応・Excel入力・在庫確認の工数を大幅削減。本来注力すべきRelation構築・素材発掘に時間を使える</td></tr>
+      <tr><td><strong>顧客（BtoC）</strong></td><td>「買いにくさ」の解消により購買意欲の維持・向上。素材の魅力を自ら探索でき、新たな購入動機が生まれる</td></tr>
+      <tr><td><strong>法人顧客（BtoB）</strong></td><td>自社の課題に対して草木研がどう貢献できるかが明確に。営利とソーシャルグッドの両立を具体的な事例・素材で検討でき、導入判断・共同開発がスムーズに</td></tr>
+      <tr><td><strong>山主さん</strong></td><td>在庫キャパシティの事前共有により、突発的な確認連絡が減少</td></tr>
+      <tr><td><strong>事業全体</strong></td><td>属人性の排除により、スタッフが増えてもオペレーションが回る体制へ。BtoC/BtoB両面での成長基盤</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 解消される課題マッピング</h3>
+  <pre>素材データベース構築
+  ├── 属人性の排除 → スケール可能な体制
+  ├── BtoB営業力強化 → 法人導入・コンサル案件の拡大
+  └── 素材の魅力を伝える力 → 顧客のファン化・LTV向上
+
+注文プラットフォーム構築
+  ├── DMラリー解消 → スタッフ工数削減
+  ├── 在庫自動算定 → 機会損失・欠品リスクの低減
+  ├── 配送期待値の適正化 → クレーム削減
+  ├── 既存顧客のプラットフォーム移行 → 顧客情報の資産化
+  └── プッシュ通知 → 告知の取りこぼし防止</pre>
+
+  <hr>
+
+  <!-- ====== Section 5 ====== -->
+  <h2 id="sec5">5. 実施アプローチ（案）</h2>
+
+  <blockquote>
+    <p>BtoCの購買体験改善とBtoBの営業基盤構築は <strong>同じコアDB</strong> に依存している。</p>
+    <p>したがって Phase 1 で素材DBを立ち上げれば、BtoC（産直便）とBtoB（営業ツール）の両方が同時に動き出す設計とする。</p>
+  </blockquote>
+
+  <div class="phase">
+    <h3>Phase 1: 素材データベース構築 + BtoC/BtoB同時立ち上げ</h3>
+    <div class="phase-section">
+      <strong>コアDB:</strong>
+      <ul>
+        <li>素材データベースの設計・構築</li>
+        <li>主要素材のデータ登録（いくらさん・古屋さんからのヒアリング）</li>
+        <li>素材ごとのフレーバー、産地、ストーリー、使用事例を整備</li>
+      </ul>
+    </div>
+    <div class="phase-section">
+      <strong>BtoC（産直便の最小改善）:</strong>
+      <ul>
+        <li>シンプルな注文フォーム（DM→フォームへの移行、品目・グラム選択式）</li>
+        <li>既存顧客への案内・プラットフォーム移行（顧客情報の登録）</li>
+      </ul>
+    </div>
+    <div class="phase-section">
+      <strong>BtoB（営業ツールの最小版）:</strong>
+      <ul>
+        <li>素材詳細ページを営業資料として使える品質で構築（商談・試食会で即活用）</li>
+        <li>課題 × 業種のソリューション事例を初期登録（Snow Peak等との実商談で検証）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase">
+    <h3>Phase 2: 注文体験の本格化 + 課題ベース検索</h3>
+    <div class="phase-section">
+      <strong>BtoC:</strong>
+      <ul>
+        <li>在庫キャパシティ管理・自動算定</li>
+        <li>オンライン決済統合（Square からの移行）</li>
+        <li>配送ステータス管理・目安配送日の自動表示</li>
+        <li>季節の入荷通知（LINE / メール）</li>
+      </ul>
+    </div>
+    <div class="phase-section">
+      <strong>BtoB:</strong>
+      <ul>
+        <li>課題ベースのソリューション検索機能（業種 × 課題 → 素材・事例を逆引き）</li>
+        <li>導入事例をケーススタディ形式で拡充</li>
+        <li>OEM・共同開発の相談導線</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase">
+    <h3>Phase 3: 探索体験の高度化 + 分析基盤</h3>
+    <ul>
+      <li>フレーバー検索・メニュー逆引き（BtoC/BtoB共通）</li>
+      <li>AI自然言語検索（「リジェネラティブな取り組みをアピールできる素材は？」等のBtoB課題クエリにも対応）</li>
+      <li>いくらさん（Relation Director）の商談を支援するインサイトダッシュボード</li>
+      <li>売上・注文分析、顧客セグメント分析</li>
+    </ul>
+  </div>
+
+  <hr>
+
+  <!-- ====== Section 6 ====== -->
+  <h2 id="sec6">6. 本プロジェクトの位置づけ</h2>
+
+  <p>このプラットフォームは単なる「ECサイト」や「業務効率化ツール」ではない。</p>
+
+  <div class="callout green">
+    <h4 style="margin-top:0;">草木研究所の全事業の「要」となるツール</h4>
+    <ul>
+      <li><strong>おさんぽ産直便</strong>（BtoC）の購買体験を根本から改善する</li>
+      <li><strong>法人向け原料導入・コンサルワーク</strong>（BtoB）の営業基盤になる</li>
+      <li><strong>素材の知識・ストーリー</strong>という草木研最大の資産をデジタルで体系化・永続化する</li>
+      <li><strong>属人的な運用</strong>から<strong>仕組みで回る体制</strong>への転換を実現する</li>
+    </ul>
+  </div>
+
+  <p style="text-align: center; font-size: 1.05rem; margin-top: 32px; color: var(--green-dark); font-weight: 600;">
+    森で発掘した素材の価値を、関わるすべての人が最大限に享受できる世界を作る。<br>それがこのプロジェクトのゴールである。
+  </p>
+
+  <div class="footer">
+    <p>作成日: 2026-03-27 &nbsp;|&nbsp; プロジェクトオーナー: 加藤千秋</p>
+  </div>
+
+</div>
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#2d5016',
+      primaryTextColor: '#fff',
+      primaryBorderColor: '#1a3009',
+      secondaryColor: '#f0e6d3',
+      tertiaryColor: '#e8f5e9',
+      lineColor: '#5c8a3c',
+      fontSize: '13px'
+    },
+    flowchart: {
+      htmlLabels: true,
+      curve: 'basis',
+      padding: 12,
+      nodeSpacing: 30,
+      rankSpacing: 50
+    }
+  });
+</script>
+
+</body>
+</html>

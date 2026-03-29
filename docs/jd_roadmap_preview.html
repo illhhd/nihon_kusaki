@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本草木研究所 ジョブディスクリプション & ロードマップ</title>
+  <style>
+    :root { --green-dark: #2d5016; --green-mid: #4a7c29; --green-light: #e8f0e0; --cream: #f8f6f1; --warm-gray: #666; --text: #2c2c2c; --amber: #f9a825; --blue: #1976d2; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Helvetica Neue', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif; background: var(--cream); color: var(--text); line-height: 1.8; font-size: 15px; }
+    nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(45,80,22,0.97); color: white; padding: 12px 32px; z-index: 100; backdrop-filter: blur(8px); display: flex; align-items: center; gap: 24px; font-size: 13px; overflow-x: auto; white-space: nowrap; }
+    nav .brand { font-weight: 700; font-size: 14px; flex-shrink: 0; }
+    nav a { color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.2s; flex-shrink: 0; }
+    nav a:hover { color: white; }
+    nav .sep { color: rgba(255,255,255,0.3); flex-shrink: 0; }
+    .container { max-width: 900px; margin: 0 auto; padding: 80px 24px 60px; }
+    h1 { font-size: 2rem; color: var(--green-dark); margin-bottom: 8px; padding-bottom: 16px; border-bottom: 3px solid var(--green-dark); }
+    .subtitle { color: var(--warm-gray); font-size: 0.95rem; margin-bottom: 40px; }
+    h2 { font-size: 1.4rem; color: var(--green-dark); margin-top: 56px; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 2px solid var(--green-light); }
+    h3 { font-size: 1.15rem; color: var(--green-mid); margin-top: 36px; margin-bottom: 12px; }
+    h4 { font-size: 1rem; color: var(--green-mid); margin-top: 24px; margin-bottom: 8px; }
+    p { margin-bottom: 12px; }
+    strong { color: var(--green-dark); }
+    hr { border: none; border-top: 1px solid #ddd; margin: 48px 0; }
+    ul, ol { margin: 8px 0 16px 24px; }
+    li { margin-bottom: 4px; }
+    blockquote { border-left: 4px solid var(--green-mid); background: var(--green-light); padding: 16px 20px; margin: 16px 0; border-radius: 0 8px 8px 0; font-style: italic; color: #444; }
+    blockquote p { margin-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14px; }
+    thead th { background: var(--green-dark); color: white; padding: 10px 14px; text-align: left; font-weight: 600; }
+    tbody td { padding: 10px 14px; border-bottom: 1px solid #e0ddd6; vertical-align: top; }
+    tbody tr:nth-child(even) { background: rgba(232,240,224,0.3); }
+    tbody tr:hover { background: rgba(232,240,224,0.6); }
+    .callout { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .callout.green { border-left: 5px solid var(--green-mid); }
+    .callout.amber { border-left: 5px solid var(--amber); }
+    .callout.blue { border-left: 5px solid var(--blue); }
+    .mission-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 20px 0; }
+    .mission-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-top: 4px solid var(--green-mid); }
+    .mission-card .num { display: inline-block; background: var(--green-dark); color: white; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    .mission-card p { font-size: 14px; line-height: 1.6; }
+    .timeline-visual { background: white; border-radius: 12px; padding: 32px 28px; margin: 24px 0; box-shadow: 0 2px 12px rgba(0,0,0,0.06); overflow-x: auto; }
+    .timeline-row { display: flex; align-items: center; margin-bottom: 8px; min-width: 650px; }
+    .timeline-label { width: 80px; font-weight: 700; font-size: 13px; flex-shrink: 0; text-align: right; padding-right: 16px; }
+    .timeline-bar-container { flex: 1; display: flex; height: 40px; gap: 3px; }
+    .timeline-bar { height: 100%; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: white; white-space: nowrap; padding: 0 8px; flex-direction: column; line-height: 1.3; }
+    .timeline-bar small { font-weight: 400; font-size: 10px; opacity: 0.85; }
+    .timeline-months { display: flex; margin-left: 80px; margin-bottom: 12px; min-width: 650px; }
+    .timeline-months span { flex: 1; text-align: center; font-size: 12px; font-weight: 600; color: var(--warm-gray); padding: 4px 0; border-bottom: 2px solid #e0ddd6; }
+    .timeline-connector { display: flex; align-items: center; margin: 6px 0 6px 80px; min-width: 650px; }
+    .timeline-connector .arrow { font-size: 11px; color: var(--green-mid); padding: 3px 12px; background: var(--green-light); border-radius: 10px; }
+    .stream-block { background: white; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-left: 5px solid var(--blue); }
+    .stream-block h4 { margin-top: 0; }
+    .step-id { display: inline-block; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 4px; font-family: 'SF Mono','Menlo',monospace; background: #e3f2fd; color: #1565c0; }
+    .checkpoint { background: var(--green-light); border-radius: 8px; padding: 12px 16px; margin-top: 16px; font-size: 13px; }
+    .knowledge-flow { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .flow-steps { display: flex; flex-direction: column; gap: 0; align-items: center; }
+    .flow-step { padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; text-align: center; width: 80%; max-width: 500px; }
+    .flow-arrow { font-size: 20px; color: var(--green-mid); padding: 4px 0; text-align: center; }
+    .flow-step.action { background: #fff3e0; color: #e65100; border: 2px solid #ffb74d; }
+    .flow-step.knowledge { background: var(--green-light); color: var(--green-dark); border: 2px solid #7ba858; }
+    .flow-step.product { background: #e3f2fd; color: #1565c0; border: 2px solid #64b5f6; }
+    .success-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin: 20px 0; }
+    .success-item { background: white; border-radius: 10px; padding: 16px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; align-items: flex-start; gap: 12px; font-size: 14px; }
+    .success-item .check { color: var(--green-mid); font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+    .stance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    @media (max-width: 600px) { .stance-grid { grid-template-columns: 1fr; } }
+    .stance-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .stance-card h4 { margin-top: 0; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--green-light); }
+    .stance-card ul { margin-left: 16px; }
+    .stance-card li { font-size: 14px; margin-bottom: 6px; }
+    .info-table { margin: 20px 0; }
+    .info-table td:first-child { font-weight: 600; color: var(--green-dark); width: 140px; white-space: nowrap; }
+    .part-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--green-mid); text-transform: uppercase; margin-top: 60px; margin-bottom: -40px; }
+    .footer { text-align: center; padding: 40px 0 20px; font-size: 13px; color: var(--warm-gray); border-top: 1px solid #e0ddd6; margin-top: 60px; }
+    .kpi-banner { background: var(--green-dark); color: white; border-radius: 10px; padding: 16px 24px; margin: 20px 0; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .kpi-banner .kpi-item { text-align: center; }
+    .kpi-banner .kpi-value { font-size: 1.5rem; font-weight: 700; }
+    .kpi-banner .kpi-label { font-size: 12px; opacity: 0.8; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">草木研</span>
+  <span class="sep">|</span>
+  <a href="#mission">ミッション</a>
+  <a href="#work">業務内容</a>
+  <a href="#compensation">報酬</a>
+  <span class="sep">|</span>
+  <a href="#timeline">タイムライン</a>
+  <a href="#month-apr">4月</a>
+  <a href="#month-may">5月</a>
+  <a href="#month-jun">6月</a>
+  <a href="#month-jul">7月〜</a>
+  <span class="sep">|</span>
+  <a href="#success">成功の定義</a>
+</nav>
+
+<div class="container">
+
+  <h1>ジョブディスクリプション &<br>ロードマップ</h1>
+  <p class="subtitle">日本草木研究所 事業開発・経営企画（プロジェクト型参画）</p>
+
+  <!-- ============ Part 1: JD ============ -->
+  <p class="part-label">Part 1: ジョブディスクリプション</p>
+
+  <!-- 1 -->
+  <h2 id="info">1. 基本情報</h2>
+  <table class="info-table"><tbody>
+    <tr><td>組織名</td><td>日本草木研究所</td></tr>
+    <tr><td>ポジション</td><td>事業開発・経営企画（プロジェクト型参画）</td></tr>
+    <tr><td>契約形態</td><td>業務委託（初期）→ 3〜6ヶ月以内に役割・契約形態を改めて検討</td></tr>
+    <tr><td>レポートライン</td><td>代表 古谷</td></tr>
+    <tr><td>稼働</td><td>全体の約30%（月6〜7日相当）</td></tr>
+  </tbody></table>
+
+  <hr>
+
+  <!-- 2 -->
+  <h2 id="mission">2. ミッション & 目標</h2>
+  <div class="mission-grid">
+    <div class="mission-card"><span class="num">1</span><p><strong>素材プラットフォームを構築</strong>し、BtoC（産直便）・BtoB（法人営業）の両面で事業成長を加速させる</p></div>
+    <div class="mission-card"><span class="num">2</span><p>営業活動を通じて<strong>「草木研の売り物とは何か」を定義</strong>し、<strong>月100万円の新規売上</strong>をつくる</p></div>
+    <div class="mission-card"><span class="num">3</span><p>経営者間の<strong>心理的安全性と共通のリスク許容ライン</strong>を構築する</p></div>
+  </div>
+
+  <hr>
+
+  <!-- 3 -->
+  <h2 id="work">3. 業務内容</h2>
+  <p>2つの柱を持つ。PF構築を先行させ、営業は横串で常時走る。</p>
+
+  <h3>柱1：素材プラットフォーム構築</h3>
+  <blockquote><p><strong>設計思想:</strong> 素材情報を一度登録すれば、産直便にも法人カタログにも社内管理にも反映。「素材」中心のアーキテクチャ。</p></blockquote>
+  <ul>
+    <li>素材データベースの設計・構築（フレーバー、産地、ストーリー、使用事例、在庫、メディア）</li>
+    <li>BtoCプロダクト（産直便）の注文体験を再設計</li>
+    <li>BtoBプロダクト（法人向け営業ツール）の設計・構築</li>
+    <li>いくらさん・古谷さんからの素材知識のヒアリング・体系化</li>
+  </ul>
+
+  <h3>柱2：営業・新規開拓（月100万円の新規売上）</h3>
+  <p>営業はPFの進化に応じて武器が増えていく横串の活動。商談で得たFBを社内ナレッジとして蓄積し、プロダクトに反映し続ける。</p>
+
+  <div class="knowledge-flow">
+    <div class="flow-steps">
+      <div class="flow-step action">商談・顧客接点（月100万の新規売上を目指す）</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step knowledge">FB・インサイトを記録・蓄積（社内ナレッジ化）</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step product">プロダクト定義・PF改善に反映</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step action">改善されたPFを武器に、再び現場へ</div>
+    </div>
+  </div>
+
+  <h3>いくらさん（Relation Director）との連携</h3>
+  <ul>
+    <li>対人関係構築力を活かした営業同行・顧客対応の機会を設計</li>
+    <li>事務→Relation Directorへの段階的な移行（4月大方、6月中に完了目標）</li>
+    <li>メンタリング・OJT的な育成を並行実施</li>
+    <li>蓄積されたナレッジを育成の教材としても活用</li>
+  </ul>
+
+  <hr>
+
+  <!-- 4 -->
+  <h2 id="compensation">4. 報酬</h2>
+
+  <div style="display:grid;grid-template-columns:1fr 60px 1fr;gap:0;margin:24px 0;align-items:stretch;">
+    <div style="background:white;border-radius:12px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,0.05);text-align:center;">
+      <div style="font-size:12px;color:var(--warm-gray);margin-bottom:4px;">元の設計（役員）</div>
+      <div style="font-size:1.6rem;font-weight:700;color:var(--green-dark);">年1,500万<span style="font-size:0.8rem;font-weight:400;color:var(--warm-gray);"> 目標</span></div>
+      <div style="font-size:13px;color:var(--warm-gray);margin-bottom:16px;">稼働30%</div>
+      <div style="background:#e0ddd6;border-radius:8px;overflow:hidden;height:120px;display:flex;flex-direction:column;margin:0 auto;max-width:180px;">
+        <div style="flex:3;background:linear-gradient(135deg,#7b1fa2,#9c27b0);display:flex;align-items:center;justify-content:center;color:white;font-size:12px;font-weight:600;flex-direction:column;line-height:1.4;">株式 + 成果連動</div>
+        <div style="flex:1;background:var(--green-mid);display:flex;align-items:center;justify-content:center;color:white;font-size:12px;font-weight:600;">固定 31万/月</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--warm-gray);">→</div>
+    <div style="background:white;border-radius:12px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,0.05);text-align:center;">
+      <div style="font-size:12px;color:var(--warm-gray);margin-bottom:4px;">今回（業務委託）</div>
+      <div style="font-size:1.1rem;font-weight:700;color:var(--green-dark);">株式・成果連動・長期リターンなし</div>
+      <div style="font-size:13px;color:var(--warm-gray);margin-bottom:16px;">→ その分を月額に反映</div>
+      <div style="background:var(--green-dark);color:white;border-radius:8px;padding:20px;text-align:center;max-width:220px;margin:0 auto;">
+        <div style="font-size:1.5rem;font-weight:700;">月62万 固定</div>
+        <div style="font-size:12px;opacity:0.8;margin-top:4px;">年744万</div>
+      </div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>項目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>契約形態</td><td>業務委託</td></tr>
+      <tr><td>月額</td><td>62万円（固定）</td></tr>
+      <tr><td>年額</td><td>744万円</td></tr>
+      <tr><td>稼働目安</td><td>全体の約30%（月6〜7日相当）</td></tr>
+      <tr><td>成果連動</td><td>なし</td></tr>
+      <tr><td>対価</td><td>本JDに記載の業務範囲・ミッション・稼働量に対する包括的な対価。株式・長期リターン・成果連動報酬がないことを加味した単価設定</td></tr>
+      <tr><td>株式</td><td>今回は含めない。3〜6ヶ月以内の役割再検討時に改めて協議</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <!-- 5 -->
+  <h2>5. 働き方・コミュニケーション</h2>
+  <div class="callout green">
+    <ul style="margin:0;padding-left:20px;">
+      <li><strong>プロジェクト型：</strong>ミッションとスコープを明確にして進行する</li>
+      <li><strong>定例の設計：</strong>「何のために集まるか」を事前に決めた上で実施。なんとなくの時間共有はしない</li>
+      <li><strong>非同期優先：</strong>集まらずにできることは集まらない</li>
+      <li><strong>進捗の可視化：</strong>週次での進捗・課題の共有。先週→今週の接続が見える形で</li>
+    </ul>
+  </div>
+
+  <hr>
+
+  <!-- ============ Part 2: ロードマップ ============ -->
+  <p class="part-label">Part 2: ロードマップ</p>
+
+  <!-- 6 -->
+  <h2 id="timeline">6. 全体タイムライン</h2>
+
+  <div class="timeline-visual">
+    <div class="timeline-months"><span>4月</span><span>5月</span><span>6月</span><span>7月〜</span></div>
+    <div class="timeline-row">
+      <div class="timeline-label" style="color:#1565c0;">PF</div>
+      <div class="timeline-bar-container">
+        <div class="timeline-bar" style="background:#42a5f5;flex:1;">素材DBプロト<small>+ プロダクト定義</small></div>
+        <div class="timeline-bar" style="background:#1e88e5;flex:1;">BtoC/BtoB<small>MVP構築</small></div>
+        <div class="timeline-bar" style="background:#1565c0;flex:1;">運用開始<small>+ 顧客移行</small></div>
+        <div class="timeline-bar" style="background:#0d47a1;flex:1;">FB反映<small>サイクル + 拡張</small></div>
+      </div>
+    </div>
+    <div class="timeline-connector"><span class="arrow">月100万の新規売上を目指しながら、FBを社内ナレッジ化 → PFに反映（常時）</span></div>
+    <div class="timeline-row">
+      <div class="timeline-label" style="color:#e65100;">営業</div>
+      <div class="timeline-bar-container">
+        <div class="timeline-bar" style="background:linear-gradient(90deg,#ff9800,#e65100);flex:1;">常時：現場 → FB蓄積 → PF反映 → 現場（月100万目標）</div>
+      </div>
+    </div>
+    <div style="height:8px;"></div>
+    <div class="timeline-row">
+      <div class="timeline-label" style="color:var(--green-mid);">経営</div>
+      <div class="timeline-bar-container">
+        <div class="timeline-bar" style="background:var(--green-mid);flex:2;">リスク許容度・心理的安全性の対話</div>
+        <div class="timeline-bar" style="background:var(--green-dark);flex:2;">役割・契約形態の再検討</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>営業の武器の進化（PFの進捗に応じて）</h3>
+  <table>
+    <thead><tr><th>PFの状態</th><th>営業で使えるもの</th></tr></thead>
+    <tbody>
+      <tr><td>プロト段階（4月）</td><td>素材DBのデータ + 紙・口頭での提案</td></tr>
+      <tr><td>MVP段階（5月）</td><td>素材詳細ページ + ソリューション事例を画面で見せながら提案</td></tr>
+      <tr><td>運用開始（6月〜）</td><td>PFをフル活用した営業</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <!-- 7: 4月 -->
+  <h2 id="month-apr">7. 4月：素材DBプロト + プロダクト定義</h2>
+  <div class="stream-block">
+    <table>
+      <thead><tr><th>#</th><th>具体アクション</th></tr></thead>
+      <tbody>
+        <tr><td><span class="step-id">P-1</span></td><td>素材DBのデータ構造を定義（フレーバー、産地・山主、ストーリー、使用事例、在庫キャパシティ、メディア）</td></tr>
+        <tr><td><span class="step-id">P-2</span></td><td>いくらさん・古谷さんから主要素材の知識を引き出し体系化するセッション</td></tr>
+        <tr><td><span class="step-id">P-3</span></td><td>素材DBのプロトタイプを構築、主要素材のデータを登録</td></tr>
+        <tr><td><span class="step-id">P-4</span></td><td>BtoCプロダクト定義：産直便の注文体験のスクラッチイメージを作成</td></tr>
+        <tr><td><span class="step-id">P-5</span></td><td>BtoBプロダクト定義：法人向け営業ツールのスクラッチイメージを作成</td></tr>
+        <tr><td><span class="step-id">P-6</span></td><td>プロトタイプ・イメージをチーム全員に見せてブラッシュアップ</td></tr>
+      </tbody>
+    </table>
+    <div class="checkpoint"><strong>チェックポイント：</strong>素材DBプロト完成 / BtoC・BtoBのプロダクト像の合意形成 / 営業初動と売上実績の確認</div>
+  </div>
+
+  <!-- 8: 5月 -->
+  <h2 id="month-may">8. 5月：BtoC / BtoB の MVP構築</h2>
+  <div class="stream-block">
+    <table>
+      <thead><tr><th>#</th><th>具体アクション</th></tr></thead>
+      <tbody>
+        <tr><td><span class="step-id">P-7</span></td><td>BtoC MVP：注文フォーム（品目・グラム選択式）、素材カタログページ、在庫状況表示</td></tr>
+        <tr><td><span class="step-id">P-8</span></td><td>BtoB MVP：営業資料品質の素材詳細ページ、課題×業種のソリューション事例</td></tr>
+        <tr><td><span class="step-id">P-9</span></td><td>営業FBを反映した改善（プロダクト定義の見直し含む）</td></tr>
+        <tr><td><span class="step-id">P-10</span></td><td>社内テスト：スタッフによるオペレーション検証</td></tr>
+      </tbody>
+    </table>
+    <div class="checkpoint"><strong>チェックポイント：</strong>MVP完成・社内運用テスト開始 / 6月の運用開始判断 / 月100万売上目標に対する進捗と課題の整理</div>
+  </div>
+
+  <!-- 9: 6月 -->
+  <h2 id="month-jun">9. 6月：運用開始 + フィードバックサイクル</h2>
+  <div class="stream-block">
+    <table>
+      <thead><tr><th>#</th><th>具体アクション</th></tr></thead>
+      <tbody>
+        <tr><td><span class="step-id">P-11</span></td><td>BtoC運用開始：既存顧客への新PF案内・顧客情報登録</td></tr>
+        <tr><td><span class="step-id">P-12</span></td><td>社内管理の運用開始：受注管理、山主さんへの発注管理</td></tr>
+        <tr><td><span class="step-id">P-13</span></td><td>運用からのFBを収集し、継続的に改善を反映</td></tr>
+      </tbody>
+    </table>
+    <div class="checkpoint"><strong>チェックポイント：</strong>各セクションで実運用が回っている状態 / 月100万達成可否の構造的理由の明確化（売り方か、商品力か）</div>
+  </div>
+
+  <!-- 10: 7月〜 -->
+  <h2 id="month-jul">10. 7月以降：本格運用 + 継続進化</h2>
+  <div class="stream-block">
+    <h4 style="margin-top:0;">機能拡張</h4>
+    <table>
+      <thead><tr><th>#</th><th>具体アクション</th></tr></thead>
+      <tbody>
+        <tr><td><span class="step-id">P-14</span></td><td>在庫キャパシティ管理・自動算定、オンライン決済統合</td></tr>
+        <tr><td><span class="step-id">P-15</span></td><td>配送ステータス・目安配送日の自動表示</td></tr>
+        <tr><td><span class="step-id">P-16</span></td><td>季節の入荷通知（LINE/メール）</td></tr>
+        <tr><td><span class="step-id">P-17</span></td><td>課題ベースのソリューション検索機能</td></tr>
+        <tr><td><span class="step-id">P-18</span></td><td>導入事例拡充、OEM・共同開発の相談導線</td></tr>
+        <tr><td><span class="step-id">P-19</span></td><td>売上・注文分析ダッシュボード</td></tr>
+      </tbody>
+    </table>
+    <h4 style="margin-top:20px;">将来的な拡張</h4>
+    <table>
+      <thead><tr><th>#</th><th>具体アクション</th></tr></thead>
+      <tbody>
+        <tr><td><span class="step-id">P-20</span></td><td>フレーバーでの絞り込み検索</td></tr>
+        <tr><td><span class="step-id">P-21</span></td><td>完成メニューからの素材逆引き</td></tr>
+        <tr><td><span class="step-id">P-22</span></td><td>AI自然言語での素材探索</td></tr>
+        <tr><td><span class="step-id">P-23</span></td><td>商談支援インサイトダッシュボード</td></tr>
+        <tr><td><span class="step-id">P-24</span></td><td>顧客セグメント分析・LTV分析</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr>
+
+  <!-- ============ Part 3: 補足 ============ -->
+  <p class="part-label">Part 3: 補足</p>
+
+  <!-- 11 -->
+  <h2 id="management">11. 経営的対話（全期間を通じて継続）</h2>
+  <table>
+    <thead><tr><th>時期</th><th>テーマ</th></tr></thead>
+    <tbody>
+      <tr><td>毎月</td><td>リスク許容度の確認・更新（キャッシュ状況、投資判断の基準）</td></tr>
+      <tr><td>毎月</td><td>「進捗の見える化」のフォーマット改善</td></tr>
+      <tr><td>3ヶ月目</td><td>非対称な関係性の中での心理的安全性の振り返り</td></tr>
+      <tr><td>3〜6ヶ月目</td><td>役割・契約形態の再検討（メリット・リスクを整理した上で判断）</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <!-- 12 -->
+  <h2>12. 役割・契約形態の再検討（3〜6ヶ月以内）</h2>
+  <table>
+    <thead><tr><th>項目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>時期</td><td>3〜6ヶ月以内に改めて検討</td></tr>
+      <tr><td>検討対象</td><td>契約形態（業務委託の継続 / 役員就任 / その他）、役割の範囲</td></tr>
+      <tr><td>役割候補</td><td>売上の「守り」全般 / 組織設計・人材配置 / 経営意思決定への参画</td></tr>
+      <tr><td>前提条件</td><td>双方にとってのメリット・リスクを整理した上で判断</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <!-- 13 -->
+  <h2>13. 相互に確認した価値観・スタンス</h2>
+  <div class="stance-grid">
+    <div class="stance-card">
+      <h4>代表（古谷）</h4>
+      <ul>
+        <li>「動いて進んでいる実感」を重視。進捗が見えない状態に不安を感じる</li>
+        <li>「お金は出ているが進捗が見えない」状態を避けたい</li>
+        <li>商品開発・試行錯誤にもっと集中したい</li>
+      </ul>
+    </div>
+    <div class="stance-card">
+      <h4>参画者（千晃）</h4>
+      <ul>
+        <li>コアな思想・長期メリットを短期意思決定で歪めないことを最重視</li>
+        <li>「成長・進捗自体をゴールにしない」＝探索の価値を守る</li>
+        <li>正確なリスク把握ができればソワソワは解消できるという立場</li>
+        <li>非対称な関係性の中でも経営者としての心理的安全性を構築することが本質的課題</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- 14 -->
+  <h2 id="success">14. 成功の定義</h2>
+  <div class="success-grid">
+    <div class="success-item"><span class="check">&#10003;</span>素材プラットフォームのMVPが稼働し、実運用が回っている</div>
+    <div class="success-item"><span class="check">&#10003;</span>月100万の新規売上目標に対する結果と、「草木研の売り物はこれだ」の仮説が明確になっている</div>
+    <div class="success-item"><span class="check">&#10003;</span>BtoB営業の場で、素材カタログ・ソリューション事例が営業武器として機能し始めている</div>
+    <div class="success-item"><span class="check">&#10003;</span>素材の知識が属人化から脱し、データベースとして体系化されている</div>
+    <div class="success-item"><span class="check">&#10003;</span>営業ナレッジが蓄積され、再現性のある営業プロセスの土台ができている</div>
+    <div class="success-item"><span class="check">&#10003;</span>経営の相方としての関係性について、次のステップの判断材料が揃っている</div>
+  </div>
+
+  <div class="footer">
+    <p>日本草木研究所 ジョブディスクリプション & ロードマップ</p>
+    <p>作成日: 2026-03-30 ｜ 関連文書: 草木研素材プラットフォーム構築 企画書</p>
+  </div>
+
+</div>
+</body>
+</html>
